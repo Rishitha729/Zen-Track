@@ -31,21 +31,59 @@ export default function Login({ onLogin }) {
 
   const reset = () => { setLoading(false); setSuccess(false); };
 
-  const handleSubmit = () => {
+  // ── GUEST submit (no API) ──
+  const handleGuestSubmit = () => {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
       setSuccess(true);
       setTimeout(() => {
+        if (onLogin) onLogin({ name: "Guest", email: "", mood: null });
+      }, 600);
+    }, 1000);
+  };
+
+  // ── AUTH submit (real API) ──
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const endpoint = authTab === "login" ? "login" : "register";
+      const body = authTab === "login"
+        ? { email: formData.email, password: formData.password }
+        : { name: formData.name, email: formData.email, password: formData.password };
+
+      const res = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.message || "Something went wrong");
+        setLoading(false);
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+
+      setLoading(false);
+      setSuccess(true);
+      setTimeout(() => {
         if (onLogin) {
           onLogin({
-            name: formData.name || formData.email?.split("@")[0] || "User",
-            email: formData.email,
+            name: data.user.name,
+            email: data.user.email,
             mood: selectedMood,
           });
         }
       }, 600);
-    }, 1400);
+
+    } catch (err) {
+      alert("Server connect avvaledhu — backend running undaa?");
+      setLoading(false);
+    }
   };
 
   const handleForgot = () => {
@@ -53,11 +91,9 @@ export default function Login({ onLogin }) {
     setTimeout(() => { setLoading(false); setOtpSent(true); }, 1200);
   };
 
-  
+  // ── LANDING ──
   if (screen === "landing") return (
     <div className="landing">
-
-      //Navbar
       <nav className="navbar">
         <div className="nav-brand">
           <div className="nav-logo">
@@ -77,7 +113,6 @@ export default function Login({ onLogin }) {
         </div>
       </nav>
 
-      {/* Hero */}
       <section className="hero">
         <div className="hero-badge">🌿 Your Wellness Companion</div>
         <h1 className="hero-title">Track. Reflect.<br /><span className="hero-accent">Heal.</span></h1>
@@ -98,7 +133,6 @@ export default function Login({ onLogin }) {
         </div>
       </section>
 
-      {/* Features */}
       <section className="features-section">
         <p className="section-tag">What's inside</p>
         <h2 className="section-title">Everything you need for wellness</h2>
@@ -113,7 +147,6 @@ export default function Login({ onLogin }) {
         </div>
       </section>
 
-      {/* How it works */}
       <section className="steps-section">
         <p className="section-tag">How it works</p>
         <h2 className="section-title">Simple. Private. Effective.</h2>
@@ -133,7 +166,6 @@ export default function Login({ onLogin }) {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="cta-section">
         <h2 className="cta-title">Ready to start your wellness journey?</h2>
         <p className="cta-desc">Join thousands who track their mental & physical health with ZenTrack.</p>
@@ -142,7 +174,6 @@ export default function Login({ onLogin }) {
         </button>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <span>© 2025 ZenTrack. All rights reserved.</span>
         <div className="footer-links">
@@ -154,7 +185,7 @@ export default function Login({ onLogin }) {
     </div>
   );
 
-  //GUEST 
+  // ── GUEST ──
   if (screen === "guest") return (
     <div className="auth-page">
       <div className="login-box">
@@ -169,7 +200,7 @@ export default function Login({ onLogin }) {
             </div>
           ))}
         </div>
-        <button className="submit-btn" onClick={handleSubmit} disabled={loading || success}>
+        <button className="submit-btn" onClick={handleGuestSubmit} disabled={loading || success}>
           {success ? "✓ Entering Preview..." : loading ? "Loading..." : "Continue as Guest"}
         </button>
         <p className="switch-text">
@@ -179,7 +210,7 @@ export default function Login({ onLogin }) {
     </div>
   );
 
-  //FORGOT PASSWORD 
+  // ── FORGOT PASSWORD ──
   if (screen === "forgot") return (
     <div className="auth-page">
       <div className="login-box">
@@ -187,7 +218,6 @@ export default function Login({ onLogin }) {
         <div className="box-icon">🔑</div>
         <h2 className="box-title">Forgot Password?</h2>
         <p className="box-desc">Enter your email — we'll send a reset link instantly.</p>
-
         {!otpSent ? (
           <>
             <div className="field-group">
@@ -209,7 +239,6 @@ export default function Login({ onLogin }) {
             </button>
           </div>
         )}
-
         <p className="switch-text">
           Remembered it? <button onClick={() => { setOtpSent(false); setScreen("auth"); }}>Back to login</button>
         </p>
@@ -217,7 +246,7 @@ export default function Login({ onLogin }) {
     </div>
   );
 
-  //RESET PASSWORD 
+  // ── RESET PASSWORD ──
   if (screen === "reset") return (
     <div className="auth-page">
       <div className="login-box">
@@ -225,7 +254,6 @@ export default function Login({ onLogin }) {
         <div className="box-icon">🔒</div>
         <h2 className="box-title">Reset Password</h2>
         <p className="box-desc">Choose a new strong password for your account.</p>
-
         <div className="field-group">
           <label className="field-label">New Password</label>
           <input type="password" className="input-field" placeholder="Min. 8 characters" />
@@ -234,13 +262,11 @@ export default function Login({ onLogin }) {
           <label className="field-label">Confirm Password</label>
           <input type="password" className="input-field" placeholder="Repeat your password" />
         </div>
-
         <div className="password-rules">
           {["At least 8 characters", "One uppercase letter", "One number"].map(r => (
             <div className="rule-item" key={r}><span>○</span>{r}</div>
           ))}
         </div>
-
         <button className="submit-btn" onClick={handleSubmit} disabled={loading || success}>
           {success ? "✓ Password Reset!" : loading ? "Resetting..." : "Reset Password"}
         </button>
@@ -253,12 +279,11 @@ export default function Login({ onLogin }) {
     </div>
   );
 
-  // ── AUTH (Login / Register) ───────────────────
+  // ── AUTH (Login / Register) ──
   return (
     <div className="auth-page">
       <div className="login-box">
         <button className="back-link" onClick={() => setScreen("landing")}>← Back to Home</button>
-
         <div className="brand-row">
           <div className="brand-logo">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round">
@@ -270,11 +295,9 @@ export default function Login({ onLogin }) {
           </div>
           <span className="brand-name">ZenTrack</span>
         </div>
-
         <h2 className="box-title">{authTab === "login" ? "Welcome back" : "Create account"}</h2>
         <p className="box-desc">{authTab === "login" ? "Sign in to your wellness journey" : "Start tracking your wellness today"}</p>
 
-        {/* Tabs */}
         <div className="tab-row">
           {["login", "register"].map(t => (
             <button key={t}
@@ -338,7 +361,6 @@ export default function Login({ onLogin }) {
               <input type="password" className="input-field" placeholder="Create a strong password"
                 value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} />
             </div>
-
             <span className="mood-title">How are you feeling today?</span>
             <div className="mood-grid">
               {moods.map(m => (
@@ -349,7 +371,6 @@ export default function Login({ onLogin }) {
                 </button>
               ))}
             </div>
-
             <button className="submit-btn" onClick={handleSubmit} disabled={loading || success}>
               {success ? "✓ Account Created!" : loading ? "Creating..." : "Create Account"}
             </button>
