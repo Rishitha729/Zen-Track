@@ -1,0 +1,113 @@
+/* ── WRAP ─────────────────────────────────────────────────────────── */
+.ph-wrap { max-width: 780px; margin: 0 auto; padding: 0 0 3rem; }
+
+/* ── TOAST ────────────────────────────────────────────────────────── */
+.ph-toast {
+  position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999;
+  background: #1a2e1a; color: #fff;
+  padding: 0.7rem 1.25rem; border-radius: 12px;
+  font-size: 0.88rem; font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn { from { opacity:0; transform: translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── TABS ─────────────────────────────────────────────────────────── */
+.ph-tabs {
+  display: flex; overflow-x: auto; gap: 0.4rem;
+  padding: 1rem 1rem 0;
+  scrollbar-width: none;
+}
+.ph-tabs::-webkit-scrollbar { display: none; }
+.ph-tab {
+  flex-shrink: 0; padding: 0.5rem 1rem;
+  background: #f0f4f0; border: 1.5px solid #e2e8e2;
+  border-radius: 20px; font-size: 0.82rem; font-weight: 500;
+  color: #555; cursor: pointer; white-space: nowrap;
+  transition: all 0.15s;
+}
+.ph-tab.active { background: #2d6a4f; color: #fff; border-color: #2d6a4f; }
+.ph-tab:hover:not(.active) { background: #e8f5e9; border-color: #2d6a4f; color: #2d6a4f; }
+
+/* ── CONTENT ──────────────────────────────────────────────────────── */
+.ph-content { padding: 1.5rem 1rem; }
+.ph-page-title { font-size: 1.3rem; font-weight: 700; color: #1a2e1a; margin-bottom: 1.25rem; }
+
+/* ── HEALTH SCORE BANNER ──────────────────────────────────────────── */
+.ph-score-banner {
+  display: flex; align-items: center; gap: 1.5rem;
+  background: #fff; border: 2px solid; border-radius: 16px;
+  padding: 1.5rem; margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.ph-score-circle {
+  width: 90px; height: 90px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ph-score-inner {
+  width: 70px; height: 70px; background: #fff; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ph-score-num { font-size: 1.5rem; font-weight: 800; color: #1a2e1a; line-height: 1; }
+.ph-score-label { font-size: 0.65rem; color: #888; }
+.ph-score-info h3 { font-size: 1.1rem; font-weight: 700; margin: 0 0 0.25rem; }
+.ph-score-info p { font-size: 0.85rem; color: #666; margin: 0; }
+.ph-streak { display: inline-block; background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; margin-top: 0.5rem; }
+.ph-score-empty { display: flex; align-items: center; gap: 1rem; color: #888; font-size: 0.9rem; }
+.ph-score-empty span { font-size: 2rem; }
+
+/* ── STAT CARDS ───────────────────────────────────────────────────── */
+.ph-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1.5rem; }
+.ph-stat-card { background: #fff; border-radius: 14px; padding: 1rem; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.ph-stat-icon { font-size: 1.6rem; }
+.ph-stat-val  { font-size: 1.25rem; font-weight: 700; color: #1a2e1a; }
+.ph-stat-name { font-size: 0.75rem; color: #888; margin-top: 0.1rem; }
+
+/* ── CHART BOX ────────────────────────────────────────────────────── */
+.ph-chart-box { background: #fff; border-radius: 14px; padding: 1.25rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 1.25rem; }
+.ph-chart-box h3 { font-size: 0.95rem; font-weight: 600; color: #1a2e1a; margin-bottom: 0.75rem; }
+
+/* ── FORM CARD ────────────────────────────────────────────────────── */
+.ph-form-card { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 1.25rem; }
+.ph-form-row { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.ph-form-row label { font-size: 0.82rem; font-weight: 600; color: #444; }
+.ph-form-row input, .ph-form-row select {
+  padding: 0.6rem 0.85rem; border: 1.5px solid #e2e8e2; border-radius: 10px;
+  font-size: 0.9rem; color: #1a2e1a; background: #f8faf8;
+  outline: none; transition: border-color 0.15s;
+}
+.ph-form-row input:focus, .ph-form-row select:focus { border-color: #2d6a4f; background: #fff; }
+.ph-quality-val { font-size: 0.9rem; }
+.ph-label { font-size: 0.82rem; font-weight: 600; color: #444; display: block; margin-bottom: 0.5rem; }
+
+.ph-log-btn {
+  width: 100%; padding: 0.8rem; background: #2d6a4f; color: #fff;
+  border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;
+}
+.ph-log-btn:hover { background: #1b4332; }
+
+/* ── WATER TRACKER ────────────────────────────────────────────────── */
+.ph-water-tracker { text-align: center; margin-bottom: 1rem; }
+.ph-water-count { font-size: 1.4rem; font-weight: 700; color: #1a2e1a; margin-bottom: 1rem; }
+.ph-water-glasses { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1rem; }
+.ph-glass { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #e2e8e2; background: #f8faf8; font-size: 1.3rem; cursor: pointer; transition: all 0.15s; }
+.ph-glass.filled { background: #e0f2fe; border-color: #38bdf8; }
+.ph-water-extra { display: flex; align-items: center; gap: 1rem; justify-content: center; }
+.ph-glass-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #2d6a4f; background: #fff; color: #2d6a4f; font-size: 1.2rem; cursor: pointer; font-weight: 700; transition: all 0.15s; }
+.ph-glass-btn:hover { background: #2d6a4f; color: #fff; }
+
+/* ── SYMPTOMS ─────────────────────────────────────────────────────── */
+.ph-symptom-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ph-symptom-chip { padding: 0.4rem 0.85rem; border-radius: 20px; border: 1.5px solid #e2e8e2; background: #f8faf8; font-size: 0.82rem; color: #444; cursor: pointer; transition: all 0.15s; }
+.ph-symptom-chip.active { background: #fef2f2; border-color: #ef4444; color: #ef4444; }
+
+/* ── HISTORY ──────────────────────────────────────────────────────── */
+.ph-history { background: #fff; border-radius: 14px; padding: 1.25rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.ph-history h3 { font-size: 0.95rem; font-weight: 600; color: #1a2e1a; margin-bottom: 0.75rem; }
+.ph-history-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.85rem; }
+.ph-history-item:last-child { border-bottom: none; }
+.ph-hist-date { color: #888; min-width: 70px; font-size: 0.78rem; }
+.ph-hist-val  { font-weight: 600; color: #1a2e1a; flex: 1; }
+.ph-hist-meta { color: #888; font-size: 0.78rem; }

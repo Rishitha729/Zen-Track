@@ -1,7 +1,11 @@
 import { useState } from "react";
-import Sidebar   from "./Sidebar";
-import Header    from "./Header";
-import MainCards from "./Maincard";  
+import Sidebar        from "./Sidebar";
+import Header         from "./Header";
+import MainCards      from "./Maincard";
+import MentalHealth   from "./MentalHealth";
+import PhysicalHealth from "./PhysicalHealth";
+import ChatSupport    from "./ChatSupport";
+import Journal        from "./Journel";
 import "./Dashboard.css";
 
 export default function Dashboard({ user, onLogout }) {
@@ -9,14 +13,12 @@ export default function Dashboard({ user, onLogout }) {
 
   return (
     <div className="dashboard">
-      {/* Left sidebar */}
       <Sidebar
         activeNav={activeNav}
         setActiveNav={setActiveNav}
         userMood={user?.mood}
       />
 
-      {/* Right — header + content */}
       <div className="dashboard__main">
         <Header
           activeNav={activeNav}
@@ -29,22 +31,26 @@ export default function Dashboard({ user, onLogout }) {
             <MainCards user={user} setActiveNav={setActiveNav} />
           )}
 
-          {activeNav !== "dashboard" && (
+          {activeNav === "mental" && (
+            <MentalHealth user={user} />
+          )}
+
+          {activeNav === "physical" && (
+            <PhysicalHealth user={user} />
+          )}
+
+          {activeNav === "support" && (
+            <ChatSupport user={user} />
+          )}
+
+          {activeNav === "journal" && (
+            <Journal user={user} />
+          )}
+
+          {activeNav === "settings" && (
             <div className="dashboard__placeholder">
-              <span className="dashboard__placeholder-icon">
-                {activeNav === "mental"   && "🧠"}
-                {activeNav === "physical" && "💪"}
-                {activeNav === "journal"  && "📓"}
-                {activeNav === "settings" && "⚙️"}
-                {activeNav === "support"  && "🤝"}
-              </span>
-              <h2 className="dashboard__placeholder-title">
-                {activeNav === "mental"   && "Mental Health"}
-                {activeNav === "physical" && "Physical Health"}
-                {activeNav === "journal"  && "Journal"}
-                {activeNav === "settings" && "Settings"}
-                {activeNav === "support"  && "Contact Support"}
-              </h2>
+              <span className="dashboard__placeholder-icon">⚙️</span>
+              <h2 className="dashboard__placeholder-title">Settings</h2>
               <p className="dashboard__placeholder-sub">Coming soon!</p>
             </div>
           )}
